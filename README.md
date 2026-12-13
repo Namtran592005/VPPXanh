@@ -219,7 +219,7 @@ Thanh toán: **COD** (trả tiền khi nhận hàng). Hóa đơn hiển thị s�
 
 ## 8. Ghi chú kỹ thuật
 
-- Ảnh minh họa sản phẩm/danh mục mặc định là SVG tự tạo trong `assets/img/`; admin có thể tải ảnh thật vào `uploads/products/`.
+- Ảnh sản phẩm/danh mục hiện dùng ảnh mẫu PNG trong `assets/img/`; ảnh dự phòng là `placeholder.svg`, admin có thể tải ảnh thật vào `uploads/products/`.
 - Upload chỉ chấp nhận JPG, PNG, WEBP, GIF (tối đa 3MB), tên file được sinh ngẫu nhiên.
 - Thư mục `includes/`, `database/` được chặn truy cập trực tiếp bằng `.htaccess`; thư mục `uploads/` chặn thực thi file lạ.
 - Mọi form thay đổi dữ liệu đều có CSRF token; mật khẩu được hash bằng `password_hash()`.
@@ -235,6 +235,12 @@ Thanh toán: **COD** (trả tiền khi nhận hàng). Hóa đơn hiển thị s�
 - Quản lý nhập kho và nhà cung cấp.
 - Báo cáo nâng cao, xuất PDF hóa đơn.
 - REST API và ứng dụng di động.
+
+---
+
+## 10. Giấy phép
+
+Dự án được phát hành theo **GNU General Public License v3.0**. Xem file [LICENSE](LICENSE) để biết đầy đủ điều khoản.
 
 ---
 
