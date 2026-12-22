@@ -17,8 +17,8 @@ if (is_post()) {
     $content = post_str('content');
     $status = isset($_POST['status']) ? 1 : 0;
 
-    if ($title === '') {
-        $errors[] = 'Tiêu đề không được để trống.';
+    if ($title === '' || mb_strlen($title) > 200) {
+        $errors[] = 'Tiêu đề cần từ 1 đến 200 ký tự.';
     }
     if (trim(strip_tags($content)) === '') {
         $errors[] = 'Nội dung không được để trống.';

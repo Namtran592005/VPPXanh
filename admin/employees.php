@@ -35,15 +35,15 @@ if (is_post()) {
         ];
         $showModal = true;
 
-        if (mb_strlen($formValues['name']) < 2) {
-            $errors[] = 'Họ tên cần ít nhất 2 ký tự.';
+        if (mb_strlen($formValues['name']) < 2 || mb_strlen($formValues['name']) > 100) {
+            $errors[] = 'Họ tên cần từ 2 đến 100 ký tự.';
         }
         if ($formValues['phone'] === '') {
             $errors[] = 'Vui lòng nhập số điện thoại.';
         } elseif (!preg_match('/^[0-9+\s().-]{8,20}$/', $formValues['phone'])) {
             $errors[] = 'Số điện thoại không hợp lệ.';
         }
-        if ($formValues['email'] !== '' && !filter_var($formValues['email'], FILTER_VALIDATE_EMAIL)) {
+        if ($formValues['email'] !== '' && (mb_strlen($formValues['email']) > 150 || !filter_var($formValues['email'], FILTER_VALIDATE_EMAIL))) {
             $errors[] = 'Email không hợp lệ.';
         }
         if ($formValues['id'] === 0 && $formValues['password'] === '') {

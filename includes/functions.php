@@ -207,20 +207,23 @@ function unique_slug(string $table, string $slug, ?int $ignoreId = null): string
     if (!in_array($table, ['products', 'categories', 'brands'], true)) {
         throw new InvalidArgumentException('Bảng không hợp lệ.');
     }
-    $base = $slug !== '' ? $slug : 'san-pham';
-    $slug = $base;
+    $limits = ['products' => 220, 'categories' => 180, 'brands' => 180];
+    $maxLength = $limits[$table] ?? 180;
+    $base = mb_substr($slug !== '' ? $slug : 'san-pham', 0, $maxLength, 'UTF-8');
     $i = 1;
     while (true) {
+        $suffix = $i > 1 ? '-' . $i : '';
+        $candidate = mb_substr($base, 0, $maxLength - mb_strlen($suffix, 'UTF-8'), 'UTF-8') . $suffix;
         $sql = "SELECT COUNT(*) FROM {$table} WHERE slug = ?";
-        $params = [$slug];
+        $params = [$candidate];
         if ($ignoreId) {
             $sql .= ' AND id <> ?';
             $params[] = $ignoreId;
         }
         if ((int) db_value($sql, $params) === 0) {
-            return $slug;
-        }        $i++;
-        $slug = $base . '-' . $i;
+            return $candidate;
+        }
+        $i++;
     }
 }
 

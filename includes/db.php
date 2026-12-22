@@ -13,6 +13,7 @@ function db(): mysqli
         try {
             $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, (int) DB_PORT);
             $conn->set_charset('utf8mb4');
+            $conn->query("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'");
         } catch (mysqli_sql_exception $e) {
             http_response_code(500);
             exit('Không thể kết nối cơ sở dữ liệu. Hãy chắc chắn MySQL đang chạy và đã import file SQL. Chi tiết: '

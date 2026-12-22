@@ -30,8 +30,8 @@ if (is_post()) {
             'status' => isset($_POST['status']) ? 1 : 0,
         ];
         $showModal = true;
-        if (mb_strlen($formValues['name']) < 2) {
-            $errors[] = 'Tên thương hiệu cần ít nhất 2 ký tự.';
+        if (mb_strlen($formValues['name']) < 2 || mb_strlen($formValues['name']) > 150) {
+            $errors[] = 'Tên thương hiệu cần từ 2 đến 150 ký tự.';
         }
         if (!$errors) {
             $slug = unique_slug('brands', slugify($formValues['name']), $formValues['id'] ?: null);

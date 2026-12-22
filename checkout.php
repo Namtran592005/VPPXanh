@@ -43,9 +43,16 @@ if (is_post()) {
     }
     if ($form['shipping_address'] === '') {
         $errors[] = 'Vui lòng nhập địa chỉ giao hàng.';
+    } elseif (mb_strlen($form['shipping_address']) > 255) {
+        $errors[] = 'Địa chỉ giao hàng tối đa 255 ký tự.';
     }
     if ($form['city'] === '') {
         $errors[] = 'Vui lòng nhập Tỉnh/Thành phố.';
+    } elseif (mb_strlen($form['city']) > 100) {
+        $errors[] = 'Tỉnh/Thành phố tối đa 100 ký tự.';
+    }
+    if (mb_strlen($form['ward']) > 100) {
+        $errors[] = 'Xã/Phường tối đa 100 ký tự.';
     }
     if (mb_strlen($form['note']) > 500) {
         $errors[] = 'Ghi chú tối đa 500 ký tự.';

@@ -39,8 +39,11 @@ if (is_post()) {
         ];
         $showModal = true;
 
-        if (mb_strlen($formValues['name']) < 2) {
-            $errors[] = 'Tên danh mục cần ít nhất 2 ký tự.';
+        if (mb_strlen($formValues['name']) < 2 || mb_strlen($formValues['name']) > 150) {
+            $errors[] = 'Tên danh mục cần từ 2 đến 150 ký tự.';
+        }
+        if (mb_strlen((string) $formValues['description']) > 500) {
+            $errors[] = 'Mô tả danh mục tối đa 500 ký tự.';
         }
 
         $newImage = null;

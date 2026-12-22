@@ -69,21 +69,31 @@ if (is_post()) {
         'is_featured'       => isset($_POST['is_featured']) ? 1 : 0,
     ];
 
+    $maxMoney = 9999999999.99;
     if (mb_strlen($values['name']) < 2 || mb_strlen($values['name']) > 200) {
         $errors[] = 'Tên sản phẩm cần từ 2 đến 200 ký tự.';
     }
-    if ($values['price'] === '' || !is_numeric($values['price']) || (float) $values['price'] < 0) {
+    if ($values['sku'] !== '' && mb_strlen($values['sku']) > 50) {
+        $errors[] = 'SKU tối đa 50 ký tự.';
+    }
+    if (mb_strlen($values['short_description']) > 500) {
+        $errors[] = 'Mô tả ngắn tối đa 500 ký tự.';
+    }
+    if (mb_strlen($values['description']) > 20000 || strlen($values['description']) > 60000) {
+        $errors[] = 'Mô tả chi tiết quá dài (tối đa 20.000 ký tự).';
+    }
+    if ($values['price'] === '' || !is_numeric($values['price']) || (float) $values['price'] < 0 || (float) $values['price'] > $maxMoney) {
         $errors[] = 'Giá bán không hợp lệ.';
     }
     if ($values['sale_price'] !== '') {
-        if (!is_numeric($values['sale_price']) || (float) $values['sale_price'] < 0) {
+        if (!is_numeric($values['sale_price']) || (float) $values['sale_price'] < 0 || (float) $values['sale_price'] > $maxMoney) {
             $errors[] = 'Giá khuyến mãi không hợp lệ.';
         } elseif ((float) $values['sale_price'] >= (float) $values['price']) {
             $errors[] = 'Giá khuyến mãi phải nhỏ hơn giá bán.';
         }
     }
-    if ($values['stock'] < 0) {
-        $errors[] = 'Tồn kho không được âm.';
+    if ($values['stock'] < 0 || $values['stock'] > 1000000) {
+        $errors[] = 'Tồn kho phải từ 0 đến 1.000.000.';
     }
     if ($values['sku'] !== '') {
         if ((int) db_value('SELECT COUNT(*) FROM products WHERE sku = ? AND id <> ?', [$values['sku'], $id], 0) > 0) {

@@ -26,11 +26,14 @@ if (is_post() && post_str('form') === 'profile') {
     $ward = post_str('ward');
     $city = post_str('city');
 
-    if (mb_strlen($name) < 2) {
-        $errorsProfile[] = 'Họ tên cần ít nhất 2 ký tự.';
+    if (mb_strlen($name) < 2 || mb_strlen($name) > 100) {
+        $errorsProfile[] = 'Họ tên cần từ 2 đến 100 ký tự.';
     }
     if ($phone !== '' && !preg_match('/^[0-9+\s().-]{8,20}$/', $phone)) {
         $errorsProfile[] = 'Số điện thoại không hợp lệ.';
+    }
+    if (mb_strlen($address) > 255 || mb_strlen($ward) > 100 || mb_strlen($city) > 100) {
+        $errorsProfile[] = 'Địa chỉ quá dài. Vui lòng kiểm tra lại.';
     }
     if (!$errorsProfile && $phone !== '') {
         if ((int) db_value('SELECT COUNT(*) FROM users WHERE phone = ? AND id <> ?', [$phone, user_id()], 0) > 0) {

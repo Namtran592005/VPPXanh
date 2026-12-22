@@ -18,16 +18,19 @@ if (is_post()) {
     $password = (string) ($_POST['password'] ?? '');
     $confirm = (string) ($_POST['password_confirm'] ?? '');
 
-    if (mb_strlen($form['name']) < 2) {
-        $errors[] = 'Họ tên cần ít nhất 2 ký tự.';
+    if (mb_strlen($form['name']) < 2 || mb_strlen($form['name']) > 100) {
+        $errors[] = 'Họ tên cần từ 2 đến 100 ký tự.';
     }
     if ($form['phone'] === '') {
         $errors[] = 'Vui lòng nhập số điện thoại.';
     } elseif (!preg_match('/^[0-9+\s().-]{8,20}$/', $form['phone'])) {
         $errors[] = 'Số điện thoại không hợp lệ.';
     }
-    if ($form['email'] !== '' && !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+    if ($form['email'] !== '' && (mb_strlen($form['email']) > 150 || !filter_var($form['email'], FILTER_VALIDATE_EMAIL))) {
         $errors[] = 'Email không hợp lệ.';
+    }
+    if (mb_strlen($form['address']) > 255) {
+        $errors[] = 'Địa chỉ tối đa 255 ký tự.';
     }
     if (mb_strlen($password) < 6) {
         $errors[] = 'Mật khẩu cần ít nhất 6 ký tự.';

@@ -22,18 +22,19 @@ if (is_post()) {
         if ($productId <= 0 || !is_scalar($value)) {
             continue;
         }
-        if (!is_numeric($value) || (int) $value < 0) {
+        $validStock = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000000]]);
+        if ($validStock === false) {
             $invalid = true;
             break;
         }
         $current = db_value('SELECT stock FROM products WHERE id = ?', [$productId]);
-        if ($current !== null && (int) $current !== (int) $value) {
-            $changes[$productId] = (int) $value;
+        if ($current !== null && (int) $current !== (int) $validStock) {
+            $changes[$productId] = (int) $validStock;
         }
     }
 
     if ($invalid) {
-        flash('danger', 'Số lượng tồn kho không hợp lệ. Vui lòng nhập số nguyên không âm.');
+        flash('danger', 'Số lượng tồn kho không hợp lệ. Vui lòng nhập số nguyên từ 0 đến 1.000.000.');
     } elseif (!$changes) {
         flash('info', 'Không có thay đổi tồn kho nào.');
     } else {

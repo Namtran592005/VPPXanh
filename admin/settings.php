@@ -23,6 +23,10 @@ if (is_post()) {
     verify_csrf();
     foreach ($keys as $key) {
         $values[$key] = post_str($key);
+        if (mb_strlen($values[$key]) > 5000) {
+            $errors[] = 'Giá trị cài đặt quá dài (tối đa 5.000 ký tự).';
+            break;
+        }
     }
     if ($values['site_name'] === '') {
         $errors[] = 'Tên cửa hàng không được để trống.';

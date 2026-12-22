@@ -74,6 +74,9 @@ if (is_post()) {
             if ($address === '' || $city === '') {
                 throw new RuntimeException('Vui lòng nhập địa chỉ và tỉnh/thành phố.');
             }
+            if (mb_strlen($address) > 255 || mb_strlen($ward) > 100 || mb_strlen($city) > 100) {
+                throw new RuntimeException('Địa chỉ quá dài. Vui lòng kiểm tra lại.');
+            }
             db_exec('UPDATE orders SET shipping_address = ?, ward = ?, city = ?, updated_at = NOW() WHERE id = ?', [
                 $address, $ward ?: null, $city, $id,
             ]);

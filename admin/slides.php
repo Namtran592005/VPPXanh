@@ -27,6 +27,8 @@ if (is_post()) {
         $promoText = post_str('home_promo_text');
         if ($promoTitle === '' || $promoText === '') {
             flash('danger', 'Vui lòng nhập đầy đủ tiêu đề và mô tả banner.');
+        } elseif (mb_strlen($promoTitle) > 200 || mb_strlen($promoText) > 300) {
+            flash('danger', 'Tiêu đề tối đa 200 ký tự, mô tả tối đa 300 ký tự.');
         } else {
             foreach (['home_promo_title' => $promoTitle, 'home_promo_text' => $promoText] as $key => $value) {
                 db_exec('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?', [$key, $value, $value]);
@@ -52,8 +54,8 @@ if (is_post()) {
     ];
     $showModal = true;
 
-    if ($formValues['title'] === '') {
-        $errors[] = 'Tiêu đề slide không được để trống.';
+    if ($formValues['title'] === '' || mb_strlen($formValues['title']) > 200) {
+        $errors[] = 'Tiêu đề slide cần từ 1 đến 200 ký tự.';
     }
     if (mb_strlen($formValues['link_url']) > 255) {
         $errors[] = 'Liên kết quá dài (tối đa 255 ký tự).';

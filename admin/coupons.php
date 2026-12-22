@@ -49,20 +49,23 @@ if (is_post()) {
         }
         if ($formValues['name'] === '') {
             $errors[] = 'Vui lòng nhập tên chương trình giảm giá.';
+        } elseif (mb_strlen($formValues['name']) > 150) {
+            $errors[] = 'Tên chương trình tối đa 150 ký tự.';
         }
-        if (!is_numeric($formValues['value']) || (float) $formValues['value'] <= 0) {
-            $errors[] = 'Giá trị giảm phải lớn hơn 0.';
+        $maxMoney = 9999999999.99;
+        if (!is_numeric($formValues['value']) || (float) $formValues['value'] <= 0 || (float) $formValues['value'] > $maxMoney) {
+            $errors[] = 'Giá trị giảm phải lớn hơn 0 và không vượt quá 9.999.999.999,99đ.';
         } elseif ($formValues['type'] === 'percent' && (float) $formValues['value'] > 100) {
             $errors[] = 'Mức giảm theo phần trăm không được vượt quá 100%.';
         }
-        if ($formValues['min_order'] !== '' && (!is_numeric($formValues['min_order']) || (float) $formValues['min_order'] < 0)) {
+        if ($formValues['min_order'] !== '' && (!is_numeric($formValues['min_order']) || (float) $formValues['min_order'] < 0 || (float) $formValues['min_order'] > $maxMoney)) {
             $errors[] = 'Đơn tối thiểu không hợp lệ.';
         }
-        if ($formValues['max_discount'] !== '' && (!is_numeric($formValues['max_discount']) || (float) $formValues['max_discount'] < 0)) {
+        if ($formValues['max_discount'] !== '' && (!is_numeric($formValues['max_discount']) || (float) $formValues['max_discount'] < 0 || (float) $formValues['max_discount'] > $maxMoney)) {
             $errors[] = 'Giảm tối đa không hợp lệ.';
         }
-        if ($formValues['usage_limit'] !== '' && (!is_numeric($formValues['usage_limit']) || (int) $formValues['usage_limit'] < 1)) {
-            $errors[] = 'Số lượt sử dụng không hợp lệ.';
+        if ($formValues['usage_limit'] !== '' && (!is_numeric($formValues['usage_limit']) || (int) $formValues['usage_limit'] < 1 || (int) $formValues['usage_limit'] > 1000000)) {
+            $errors[] = 'Số lượt sử dụng không hợp lệ (tối đa 1.000.000).';
         }
         if ($formValues['starts_at'] && $formValues['ends_at'] && $formValues['ends_at'] <= $formValues['starts_at']) {
             $errors[] = 'Thời gian kết thúc phải sau thời gian bắt đầu.';
