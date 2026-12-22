@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Các hàm tiện ích dùng chung
  */
@@ -115,7 +116,7 @@ function verify_csrf(): void
 {
     $token = $_POST['csrf_token'] ?? '';
     if (!is_string($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
-        http_response_code(419);
+        http_response_code(403);
         exit('Phiên làm việc đã hết hạn. Vui lòng quay lại và thử lại.');
     }
 }
@@ -486,8 +487,10 @@ function restore_order_stock(int $orderId): void
 {
     foreach (db_rows('SELECT product_id, qty FROM order_items WHERE order_id = ?', [$orderId]) as $item) {
         if (!empty($item['product_id'])) {
-            db_exec('UPDATE products SET stock = stock + ?, sold = GREATEST(0, sold - ?) WHERE id = ?',
-                [(int) $item['qty'], (int) $item['qty'], (int) $item['product_id']]);
+            db_exec(
+                'UPDATE products SET stock = stock + ?, sold = GREATEST(0, sold - ?) WHERE id = ?',
+                [(int) $item['qty'], (int) $item['qty'], (int) $item['product_id']]
+            );
         }
     }
 }

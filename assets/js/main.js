@@ -221,9 +221,20 @@ document.addEventListener('DOMContentLoaded', () => {
             timer = window.setInterval(() => go(index + 1), 5000);
         };
 
-        slider.querySelector('[data-slider-prev]')?.addEventListener('click', () => { go(index - 1); start(); });
-        slider.querySelector('[data-slider-next]')?.addEventListener('click', () => { go(index + 1); start(); });
-        dots.forEach((dot) => dot.addEventListener('click', () => { go(Number(dot.dataset.slideDot)); start(); }));
+        slider.querySelector('[data-slider-prev]')?.addEventListener('click', () => {
+            go(index - 1);
+            start();
+        });
+        slider.querySelector('[data-slider-next]')?.addEventListener('click', () => {
+            go(index + 1);
+            start();
+        });
+        dots.forEach((dot) =>
+            dot.addEventListener('click', () => {
+                go(Number(dot.dataset.slideDot));
+                start();
+            }),
+        );
         slider.addEventListener('mouseenter', stop);
         slider.addEventListener('mouseleave', start);
 
@@ -233,27 +244,35 @@ document.addEventListener('DOMContentLoaded', () => {
         let dragging = false;
         let suppressClick = false;
 
-        slider.addEventListener('touchstart', (event) => {
-            if (event.touches.length !== 1) return;
-            touchStartX = event.touches[0].clientX;
-            touchStartY = event.touches[0].clientY;
-            touchDx = 0;
-            dragging = false;
-            stop();
-        }, { passive: true });
+        slider.addEventListener(
+            'touchstart',
+            (event) => {
+                if (event.touches.length !== 1) return;
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+                touchDx = 0;
+                dragging = false;
+                stop();
+            },
+            { passive: true },
+        );
 
-        slider.addEventListener('touchmove', (event) => {
-            if (event.touches.length !== 1) return;
-            const dx = event.touches[0].clientX - touchStartX;
-            const dy = event.touches[0].clientY - touchStartY;
-            if (!dragging) {
-                if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
-                dragging = true;
-            }
-            touchDx = dx;
-            track.style.transition = 'none';
-            track.style.transform = `translateX(calc(${-index * 100}% + ${dx}px))`;
-        }, { passive: true });
+        slider.addEventListener(
+            'touchmove',
+            (event) => {
+                if (event.touches.length !== 1) return;
+                const dx = event.touches[0].clientX - touchStartX;
+                const dy = event.touches[0].clientY - touchStartY;
+                if (!dragging) {
+                    if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
+                    dragging = true;
+                }
+                touchDx = dx;
+                track.style.transition = 'none';
+                track.style.transform = `translateX(calc(${-index * 100}% + ${dx}px))`;
+            },
+            { passive: true },
+        );
 
         slider.addEventListener('touchend', () => {
             track.style.transition = '';
@@ -268,7 +287,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 go(index);
             }
             suppressClick = true;
-            window.setTimeout(() => { suppressClick = false; }, 350);
+            window.setTimeout(() => {
+                suppressClick = false;
+            }, 350);
             start();
         });
 
@@ -278,20 +299,25 @@ document.addEventListener('DOMContentLoaded', () => {
             start();
         });
 
-        slider.addEventListener('click', (event) => {
-            if (suppressClick) {
-                event.preventDefault();
-                event.stopPropagation();
-                suppressClick = false;
-            }
-        }, true);
+        slider.addEventListener(
+            'click',
+            (event) => {
+                if (suppressClick) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    suppressClick = false;
+                }
+            },
+            true,
+        );
 
         go(0);
         start();
     });
 
     /* Bộ lọc sản phẩm dạng popup trên mobile */
-    const filterSidebar = document.getElementById('shopFilters');    const closeFilters = () => {
+    const filterSidebar = document.getElementById('shopFilters');
+    const closeFilters = () => {
         filterSidebar?.classList.remove('open');
         document.body.classList.remove('filter-open');
         document.querySelectorAll('[data-filter-toggle]').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));

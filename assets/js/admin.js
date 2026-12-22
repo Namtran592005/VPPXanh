@@ -112,11 +112,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         adminNavPrev.addEventListener('click', () => scrollAdminNav(-1));
         adminNavNext.addEventListener('click', () => scrollAdminNav(1));
-        adminNav.addEventListener('scroll', () => {
-            syncAdminNav();
-            window.clearTimeout(saveTimer);
-            saveTimer = window.setTimeout(saveAdminNav, 120);
-        }, { passive: true });
+        adminNav.addEventListener(
+            'scroll',
+            () => {
+                syncAdminNav();
+                window.clearTimeout(saveTimer);
+                saveTimer = window.setTimeout(saveAdminNav, 120);
+            },
+            { passive: true },
+        );
         adminNav.querySelectorAll('.admin-nav-pill').forEach((link) => {
             link.addEventListener('click', saveAdminNav);
         });
@@ -124,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncAdminNav();
     }
 
-    /* Nút thao tác nhanh (FAB) */    const adminFab = document.querySelector('[data-admin-fab]');
+    /* Nút thao tác nhanh (FAB) */ const adminFab = document.querySelector('[data-admin-fab]');
     if (adminFab) {
         const fabToggle = adminFab.querySelector('[data-admin-fab-toggle]');
         const setFabOpen = (open) => {

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nạp toàn bộ thành phần dùng chung cho mọi trang
  */

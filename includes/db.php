@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Kết nối cơ sở dữ liệu bằng mysqli và các hàm truy vấn dùng chung.
  */

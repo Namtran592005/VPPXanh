@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-/* Chọn địa chỉ: tỉnh/thành phố và xã/phường */
+    /* Chọn địa chỉ: tỉnh/thành phố và xã/phường */
     const provincePicker = document.querySelector('[data-address-picker][data-type="province"]');
     const wardPicker = document.querySelector('[data-address-picker][data-type="ward"]');
 
@@ -79,7 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const load = (query) => {
             if (!endpoint || !list) return;
-            const params = new URLSearchParams({ type: type === 'province' ? 'provinces' : 'wards' });
+            const params = new URLSearchParams({
+                type: type === 'province' ? 'provinces' : 'wards',
+            });
             if (query) {
                 params.set('q', query);
             }
@@ -93,7 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
             request = new AbortController();
             list.innerHTML = '<li class="address-loading">Đang tải…</li>';
 
-            fetch(`${endpoint}?${params.toString()}`, { signal: request.signal })
+            fetch(`${endpoint}?${params.toString()}`, {
+                signal: request.signal,
+            })
                 .then((response) => response.json())
                 .then((data) => render(data.items || []))
                 .catch((error) => {

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Hiển thị ô chọn địa chỉ có tìm kiếm và danh sách cuộn.
  */
