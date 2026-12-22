@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/header.php';
                     $slideHref = preg_match('#^https?://#i', $slideLink) ? $slideLink : BASE_URL . '/' . ltrim($slideLink, '/');
                     ?>
                     <a class="slide<?= $index === 0 ? ' active' : '' ?>" href="<?= e($slideHref) ?>" data-slide>
-                        <img src="<?= e(media_url($slide['image'], BASE_URL . '/assets/img/banners/b1.svg')) ?>" alt="<?= e($slide['title']) ?>">
+                        <img src="<?= e(media_url($slide['image'], BASE_URL . '/assets/img/banners/b1.png')) ?>" alt="<?= e($slide['title']) ?>">
                     </a>
                 <?php endforeach; ?>
             </div>

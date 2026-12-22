@@ -126,7 +126,7 @@ require_once __DIR__ . '/includes/admin-header.php';
                 <?php endif; ?>
                 <?php foreach ($slides as $index => $slide): ?>
                     <tr>
-                        <td><img class="slide-thumb" src="<?= e(media_url($slide['image'], BASE_URL . '/assets/img/banners/b1.svg')) ?>" alt=""></td>
+                        <td><img class="slide-thumb" src="<?= e(media_url($slide['image'], BASE_URL . '/assets/img/banners/b1.png')) ?>" alt=""></td>
                         <td><strong><?= e($slide['title']) ?></strong><br><span class="muted small">Slide <?= $index + 1 ?></span></td>
                         <td class="small"><?= e($slide['link_url'] ?: '—') ?></td>
                         <td class="center"><?= (int) $slide['status'] ? '<span class="badge badge-success">Hiển thị</span>' : '<span class="badge badge-secondary">Ẩn</span>' ?></td>
@@ -170,7 +170,7 @@ require_once __DIR__ . '/includes/admin-header.php';
                         </div>
                         <div class="form-group full">
                             <label>Ảnh hiện tại</label>
-                            <img class="banner-preview" id="slidePreview" src="<?= e(media_url($formValues['image'], BASE_URL . '/assets/img/banners/b1.svg')) ?>" alt="">
+                            <img class="banner-preview" id="slidePreview" src="<?= e(media_url($formValues['image'], BASE_URL . '/assets/img/banners/b1.png')) ?>" alt="">
                         </div>
                         <div class="form-group full">
                             <label class="checkbox-line"><input type="checkbox" name="status" value="1" <?= (int) $formValues['status'] ? 'checked' : '' ?>> Hiển thị slide này trên trang chủ</label>
