@@ -16,11 +16,11 @@ INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password`, `role`, `addres
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password`, `role`, `address`, `ward`, `city`, `avatar`, `status`, `created_at`, `updated_at`) VALUES (5,'Nhân viên bán hàng','staff@vppxanh.vn','0909555666','$2y$12$am3JLu35UdSt6S8bGnsQNeizmJK5X1reCtnFvugL103Q2tMmPobkO','staff','123 Khóm 1','Phường Nguyệt Hoá','Vĩnh Long',NULL,1,'2026-05-01 08:00:00',NULL);
 
 -- Danh mục
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (1,'Bút viết','but-viet','Bút bi, bút gel, bút chì, bút dạ quang và các loại bút văn phòng.','assets/img/categories/c1.png',1,'2026-01-16 08:00:00');
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (2,'Vở & Giấy','vo-giay','Vở, sổ tay, giấy in, giấy note phục vụ học tập và công việc.','assets/img/categories/c2.png',1,'2026-01-16 08:05:00');
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (3,'Dụng cụ văn phòng','dung-cu-van-phong','Kim bấm, kẹp giấy, hồ sơ, dao rọc và phụ kiện văn phòng.','assets/img/categories/c3.png',1,'2026-01-16 08:10:00');
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (4,'Thiết bị & Máy tính','thiet-bi-may-tinh','Máy tính, chuột, bàn phím và thiết bị hỗ trợ làm việc.','assets/img/categories/c4.png',1,'2026-01-16 08:15:00');
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (5,'Mực in & Máy in','muc-in-may-in','Mực in chính hãng cho các dòng máy in phổ biến.','assets/img/categories/c5.png',1,'2026-01-16 08:20:00');
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (1,'Bút viết','but-viet','Bút bi, bút gel, bút chì, bút dạ quang và các loại bút văn phòng.','uploads/categories/20261222134502-904763a3.png',1,'2026-01-16 08:00:00');
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (2,'Vở & Giấy','vo-giay','Vở, sổ tay, giấy in, giấy note phục vụ học tập và công việc.','uploads/categories/20261222134530-68f9b6dd.png',1,'2026-01-16 08:05:00');
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (3,'Dụng cụ văn phòng','dung-cu-van-phong','Kim bấm, kẹp giấy, hồ sơ, dao rọc và phụ kiện văn phòng.','uploads/categories/20261222134507-0a644006.png',1,'2026-01-16 08:10:00');
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (4,'Thiết bị & Máy tính','thiet-bi-may-tinh','Máy tính, chuột, bàn phím và thiết bị hỗ trợ làm việc.','uploads/categories/20261222134524-7bc1144b.png',1,'2026-01-16 08:15:00');
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (5,'Mực in & Máy in','muc-in-may-in','Mực in chính hãng cho các dòng máy in phổ biến.','uploads/categories/20261222134518-2811851d.png',1,'2026-01-16 08:20:00');
 INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image`, `status`, `created_at`) VALUES (6,'Kệ & Tủ','ke-tu','Kệ tài liệu, hộp lưu trữ và phụ kiện sắp xếp bàn làm việc.','assets/img/categories/c6.png',1,'2026-01-16 08:25:00');
 
 -- Thương hiệu
