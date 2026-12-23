@@ -14,9 +14,9 @@
 |:---:|:---:|
 | ![Chi tiết sản phẩm](docs/screenshots/product-detail.png) | ![Quản trị tổng quan](docs/screenshots/admin-dashboard.png) |
 
-| Quản lý tồn kho |
-|:---:|
-| ![Quản lý tồn kho](docs/screenshots/admin-inventory.png) |
+| Hóa đơn | Quản lý tồn kho |
+|:---:|:---:|
+| ![Hóa đơn](docs/screenshots/invoice.png) | ![Quản lý tồn kho](docs/screenshots/admin-inventory.png) |
 
 ---
 
