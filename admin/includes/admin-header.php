@@ -1,8 +1,5 @@
 <?php
-/**
- * Header khu vực quản trị – điều hướng dạng nút ngang, không dùng sidebar.
- * Biến: $page_title, $page_subtitle, $active
- */
+
 $pageTitle = $page_title ?? 'Quản trị';
 $active = $active ?? '';
 $adminNav = [

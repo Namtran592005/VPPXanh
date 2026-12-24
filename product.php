@@ -22,7 +22,6 @@ if (!$product || !(int) $product['status']) {
 $productId = (int) $product['id'];
 $productUrl = BASE_URL . '/product.php?slug=' . urlencode($product['slug']);
 
-/* Gửi đánh giá */
 if (is_post() && isset($_POST['review_submit'])) {
     verify_csrf();
     if (!is_logged_in()) {
@@ -45,7 +44,6 @@ if (is_post() && isset($_POST['review_submit'])) {
     redirect($productUrl . '#reviews');
 }
 
-/* Thống kê đánh giá */
 $reviewStats = db_row("SELECT COUNT(*) AS total, ROUND(AVG(rating), 1) AS avg_rating FROM reviews WHERE product_id = ? AND status = 'approved'", [$productId]);
 $avgRating = (float) ($reviewStats['avg_rating'] ?? 0);
 $reviewTotal = (int) ($reviewStats['total'] ?? 0);

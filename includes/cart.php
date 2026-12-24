@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Giỏ hàng lưu trong cơ sở dữ liệu (hỗ trợ khách vãng lai và thành viên)
- */
-
 function cart_session_key(): string
 {
     if (empty($_SESSION['cart_session'])) {
@@ -29,9 +25,6 @@ function current_cart(bool $create = true): ?array
     return $cart ?: null;
 }
 
-/**
- * @return array{0: bool, 1: string}
- */
 function add_to_cart(int $productId, int $qty = 1): array
 {
     $qty = max(1, $qty);
@@ -124,16 +117,11 @@ function cart_count(): int
     return (int) db_value('SELECT COALESCE(SUM(qty), 0) FROM cart_items WHERE cart_id = ?', [(int) $cart['id']], 0);
 }
 
-/* ----------------------------- Mã giảm giá ----------------------------- */
-
 function find_coupon(string $code): ?array
 {
     return db_row('SELECT * FROM coupons WHERE code = ? LIMIT 1', [strtoupper(trim($code))]);
 }
 
-/**
- * @return array{ok: bool, coupon: ?array, discount: float, message: string}
- */
 function validate_coupon(string $code, float $subtotal): array
 {
     $coupon = find_coupon($code);
@@ -187,8 +175,6 @@ function current_coupon_code(): string
     return (string) ($_SESSION['coupon_code'] ?? '');
 }
 
-/* ----------------------------- Tổng tiền ----------------------------- */
-
 function shipping_fee(float $goodsTotal, bool $hasItems = true): float
 {
     if (!$hasItems) {
@@ -201,9 +187,6 @@ function shipping_fee(float $goodsTotal, bool $hasItems = true): float
     return (float) setting('shipping_fee', '30000');
 }
 
-/**
- * @return array{subtotal: float, discount: float, coupon: ?array, coupon_message: string, shipping: float, total: float, count: int}
- */
 function cart_totals(?array $items = null): array
 {
     $items ??= cart_items();
@@ -239,8 +222,6 @@ function cart_totals(?array $items = null): array
         'count'          => array_sum(array_map(fn ($item) => (int) $item['qty'], $items)),
     ];
 }
-
-/* ----------------------------- Gộp giỏ khách vào giỏ thành viên ----------------------------- */
 
 function merge_guest_cart(int $userId): void
 {

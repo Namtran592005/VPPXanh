@@ -1,8 +1,5 @@
 <?php
-/**
- * Thẻ sản phẩm dùng lại ở trang chủ, danh sách, sản phẩm liên quan.
- * Yêu cầu: biến $product (mảng có id, name, slug, image, price, sale_price, stock, category_name, rating_avg, review_count).
- */
+
 $productUrl = BASE_URL . '/product.php?slug=' . urlencode($product['slug']);
 $offPercent = discount_percent((float) $product['price'], (float) $product['sale_price']);
 $hasSale = $offPercent > 0;

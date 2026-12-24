@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Bộ biểu tượng SVG dạng stroke (không phụ thuộc thư viện ngoài)
- */
 function icon(string $name, string $class = 'icon'): string
 {
     static $icons = [

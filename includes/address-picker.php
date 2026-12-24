@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Hiển thị ô chọn địa chỉ có tìm kiếm và danh sách cuộn.
- */
 function address_picker(string $type, string $name, string $id, string $value, string $label, bool $required = false): string
 {
     $isWard = $type === 'ward';

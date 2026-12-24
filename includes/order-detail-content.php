@@ -1,8 +1,5 @@
 <?php
-/**
- * Nội dung chi tiết đơn hàng (dùng cho cả khách có tài khoản và khách vãng lai).
- * Yêu cầu: $order, $items, $statusSteps, $rank, $currentRank, $id
- */
+
 ?>
 <div class="account-card">
     <div class="d-flex align-center justify-between flex-wrap gap-1 mb-2">
@@ -51,8 +48,10 @@
     <div class="summary-total"><span>Tổng cộng</span><strong><?= money((float) $order['total']) ?></strong></div>
 
     <div class="d-flex gap-1 flex-wrap">
-        <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/invoice.php?id=<?= (int) $order['id'] ?>" target="_blank"><?= icon('printer') ?> In hóa đơn</a>
-        <?php if ($order['status'] === 'pending'): ?>
+        <?php if (is_logged_in()): ?>
+            <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/invoice.php?id=<?= (int) $order['id'] ?>" target="_blank"><?= icon('printer') ?> In hóa đơn</a>
+        <?php endif; ?>
+        <?php if ($order['status'] === 'pending' && can_cancel_order($order)): ?>
             <form method="post" action="<?= BASE_URL ?>/order-detail.php?id=<?= (int) $order['id'] ?>">
                 <?= csrf_field() ?>
                 <input type="hidden" name="action" value="cancel">

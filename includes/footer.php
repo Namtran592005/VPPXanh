@@ -1,7 +1,5 @@
 <?php
-/**
- * Footer dùng chung cho khu vực cửa hàng
- */
+
 $footerCategories = $navCategories ?? db_rows('SELECT id, name, slug FROM categories WHERE status = 1 ORDER BY name LIMIT 4');
 $footerCategories = array_slice($footerCategories, 0, 4);
 $footerName = setting('site_name', APP_NAME);

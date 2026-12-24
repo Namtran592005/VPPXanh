@@ -1,8 +1,5 @@
 <?php
-/**
- * Header dùng chung cho khu vực cửa hàng
- * Biến có thể truyền vào: $page_title, $body_class, $active_nav
- */
+
 $page_title = $page_title ?? APP_NAME;
 $siteName   = setting('site_name', APP_NAME);
 $sitePhone  = setting('site_phone', '');

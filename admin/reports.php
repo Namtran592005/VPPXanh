@@ -18,7 +18,6 @@ $fromDateTime = $from . ' 00:00:00';
 $toDateTime = $to . ' 23:59:59';
 $range = [$fromDateTime, $toDateTime];
 
-/* Xuất CSV trước khi in HTML */
 if (get_str('export') === 'csv') {
     $rows = db_rows('SELECT * FROM orders WHERE created_at BETWEEN ? AND ? ORDER BY created_at', $range);
 

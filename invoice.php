@@ -3,9 +3,9 @@ require_once __DIR__ . '/includes/init.php';
 
 $id = get_int('id');
 $order = find_order($id);
-if (!$order || !can_view_order($order)) {
+if (!$order || !is_logged_in() || !can_view_order($order)) {
     http_response_code(403);
-    exit('Bạn không có quyền xem hóa đơn này.');
+    exit('Bạn không có quyền xem hóa đơn này. Vui lòng đăng nhập hoặc liên hệ cửa hàng.');
 }
 
 $items = order_items($id);

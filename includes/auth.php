@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Xác thực & phân quyền
- */
-
 function current_user(): ?array
 {
     return $_SESSION['user'] ?? null;
@@ -51,9 +47,6 @@ function logout_user(): void
     session_regenerate_id(true);
 }
 
-/**
- * Bắt buộc đăng nhập, chuyển về trang login kèm đường dẫn quay lại.
- */
 function require_login(string $redirectTo = ''): void
 {
     if (!is_logged_in()) {
@@ -63,9 +56,6 @@ function require_login(string $redirectTo = ''): void
     }
 }
 
-/**
- * Bắt buộc đăng nhập khu vực quản trị (quản trị viên hoặc nhân viên).
- */
 function require_admin_area(): void
 {
     if (!is_admin_area_user()) {
@@ -74,9 +64,6 @@ function require_admin_area(): void
     }
 }
 
-/**
- * Bắt buộc quyền quản trị viên đầy đủ.
- */
 function require_admin(): void
 {
     if (!is_admin_area_user()) {

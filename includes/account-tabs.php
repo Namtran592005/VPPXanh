@@ -1,8 +1,5 @@
 <?php
-/**
- * Thanh điều hướng dùng chung cho khu vực tài khoản.
- * Yêu cầu: $accountTab ('profile' | 'password' | 'orders')
- */
+
 $accountTab = $accountTab ?? 'profile';
 $accountTabs = [
     ['key' => 'profile', 'label' => 'Thông tin cá nhân', 'icon' => 'user', 'href' => 'account.php?tab=profile'],

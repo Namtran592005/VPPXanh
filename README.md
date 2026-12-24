@@ -213,7 +213,7 @@ Quan hệ chính:
 
 Trạng thái đơn: `pending → confirmed → shipping → completed` (có thể `cancelled`). Khi hủy đơn, tồn kho được hoàn lại tự động.
 
-Thanh toán: **COD** (trả tiền khi nhận hàng). Hóa đơn hiển thị số tiền còn lại và đóng dấu “Đã thanh toán” khi phù hợp. Khách vãng lai vẫn xem được đơn vừa đặt và in hóa đơn trong phiên đặt hàng.
+Thanh toán: **COD** (trả tiền khi nhận hàng). Hóa đơn hiển thị số tiền còn lại và đóng dấu “Đã thanh toán” khi phù hợp. Khách chưa đăng nhập chỉ xem được thông tin tóm tắt (mã đơn, trạng thái, số sản phẩm, tổng tiền) của đơn vừa đặt trong phiên đặt hàng; không có chức năng in hóa đơn hay hủy đơn trực tuyến, cần hỗ trợ thì liên hệ cửa hàng.
 
 ---
 

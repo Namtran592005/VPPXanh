@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Kết nối cơ sở dữ liệu bằng mysqli và các hàm truy vấn dùng chung.
- */
-
 function db(): mysqli
 {
     static $conn = null;
@@ -24,9 +20,6 @@ function db(): mysqli
     return $conn;
 }
 
-/**
- * Chuẩn bị và chạy một câu lệnh, trả về statement để xử lý tiếp.
- */
 function db_prepare(string $sql, array $params = []): mysqli_stmt
 {
     $stmt = db()->prepare($sql);
@@ -43,9 +36,6 @@ function db_prepare(string $sql, array $params = []): mysqli_stmt
     return $stmt;
 }
 
-/**
- * Lấy nhiều dòng dữ liệu.
- */
 function db_rows(string $sql, array $params = []): array
 {
     $stmt = db_prepare($sql, $params);
@@ -60,9 +50,6 @@ function db_rows(string $sql, array $params = []): array
     return $rows;
 }
 
-/**
- * Lấy một dòng dữ liệu.
- */
 function db_row(string $sql, array $params = []): ?array
 {
     $stmt = db_prepare($sql, $params);
@@ -77,18 +64,12 @@ function db_row(string $sql, array $params = []): ?array
     return $row ?: null;
 }
 
-/**
- * Lấy một giá trị (cột đầu tiên của dòng đầu tiên).
- */
 function db_value(string $sql, array $params = [], mixed $default = null): mixed
 {
     $row = db_row($sql, $params);
     return $row ? array_values($row)[0] : $default;
 }
 
-/**
- * Chạy INSERT/UPDATE/DELETE, trả về số dòng bị ảnh hưởng.
- */
 function db_exec(string $sql, array $params = []): int
 {
     $stmt = db_prepare($sql, $params);
@@ -97,9 +78,6 @@ function db_exec(string $sql, array $params = []): int
     return $affected;
 }
 
-/**
- * ID vừa được chèn.
- */
 function db_insert_id(): int
 {
     return (int) db()->insert_id;

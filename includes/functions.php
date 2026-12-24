@@ -1,11 +1,5 @@
 <?php
 
-/**
- * Các hàm tiện ích dùng chung
- */
-
-/* ----------------------------- Đầu ra & chuyển trang ----------------------------- */
-
 function e(mixed $value): string
 {
     if (is_array($value) || is_object($value)) {
@@ -23,9 +17,6 @@ function redirect(string $path): never
     exit;
 }
 
-/**
- * Chỉ cho phép chuyển hướng trong website, tránh open-redirect.
- */
 function safe_redirect_target(?string $target, string $fallback = ''): string
 {
     $target = trim((string) $target);
@@ -35,9 +26,6 @@ function safe_redirect_target(?string $target, string $fallback = ''): string
     return $target;
 }
 
-/**
- * URL quay lại sau khi lưu/hủy, ưu tiên tham số "return" do trang danh sách gửi kèm.
- */
 function return_url(string $fallback = ''): string
 {
     $target = post_str('return');
@@ -83,8 +71,6 @@ function post_int(string $key, int $default = 0): int
     return is_scalar($value) ? (int) $value : $default;
 }
 
-/* ----------------------------- Thông báo ----------------------------- */
-
 function flash(string $type, string $message): void
 {
     $_SESSION['flashes'][] = ['type' => $type, 'message' => $message];
@@ -96,8 +82,6 @@ function get_flashes(): array
     unset($_SESSION['flashes']);
     return $flashes;
 }
-
-/* ----------------------------- CSRF ----------------------------- */
 
 function csrf_token(): string
 {
@@ -120,8 +104,6 @@ function verify_csrf(): void
         exit('Phiên làm việc đã hết hạn. Vui lòng quay lại và thử lại.');
     }
 }
-
-/* ----------------------------- Định dạng ----------------------------- */
 
 function money(float|int|string|null $amount): string
 {
@@ -146,9 +128,6 @@ function truncate(string $text, int $length = 100): string
     return mb_substr($text, 0, $length, 'UTF-8') . '…';
 }
 
-/**
- * Làm sạch HTML nội dung trang tĩnh do quản trị viên nhập.
- */
 function clean_page_html(string $html): string
 {
     $html = strip_tags($html, '<h2><h3><p><ul><ol><li><strong><em><a><br><blockquote>');
@@ -159,9 +138,6 @@ function clean_page_html(string $html): string
     return trim((string) $html);
 }
 
-/**
- * Ẩn một phần họ tên khi tra cứu công khai.
- */
 function mask_name(string $name): string
 {
     $name = trim($name);
@@ -171,9 +147,6 @@ function mask_name(string $name): string
     return mb_substr($name, 0, 1, 'UTF-8') . '***';
 }
 
-/**
- * Ẩn một phần số điện thoại khi tra cứu công khai.
- */
 function mask_phone(string $phone): string
 {
     $digits = preg_replace('/[^0-9]/', '', $phone);
@@ -239,9 +212,6 @@ function media_url(?string $path, string $fallback = ''): string
     return BASE_URL . '/' . ltrim($path, '/');
 }
 
-/**
- * URL tài nguyên kèm phiên bản theo thời gian sửa file để tránh cache cũ.
- */
 function asset_url(string $path): string
 {
     $path = ltrim($path, '/');
@@ -250,9 +220,6 @@ function asset_url(string $path): string
     return BASE_URL . '/' . $path . ($version ? '?v=' . $version : '');
 }
 
-/**
- * Logo cửa hàng: 'full' có tên, 'mark' chỉ biểu tượng.
- */
 function logo_url(string $type = 'full'): string
 {
     return asset_url($type === 'mark' ? 'assets/img/logo/logo.png' : 'assets/img/logo/logo_full.png');
@@ -283,8 +250,6 @@ function rating_stars(float $rating): string
     }
     return $html . '</span>';
 }
-
-/* ----------------------------- Trạng thái ----------------------------- */
 
 function order_status_badge(string $status): string
 {
@@ -322,8 +287,6 @@ function order_status_label(string $status): string
     ][$status] ?? $status;
 }
 
-/* ----------------------------- Cài đặt ----------------------------- */
-
 function setting(string $key, ?string $default = null): ?string
 {
     static $settings = null;
@@ -332,8 +295,6 @@ function setting(string $key, ?string $default = null): ?string
     }
     return $settings[$key] ?? $default;
 }
-
-/* ----------------------------- Phân trang ----------------------------- */
 
 function pager(int $page, int $totalItems, int $perPage, array $params = []): string
 {
@@ -367,12 +328,6 @@ function pager(int $page, int $totalItems, int $perPage, array $params = []): st
     return $html . '</ul></nav>';
 }
 
-/* ----------------------------- Upload ảnh ----------------------------- */
-
-/**
- * Lưu ảnh tải lên vào thư mục uploads. Trả về đường dẫn tương đối hoặc null nếu không có file.
- * @throws RuntimeException
- */
 function upload_image(array $file, string $folder = 'products'): ?string
 {
     if (!isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
@@ -421,9 +376,6 @@ function delete_upload(?string $path): void
     }
 }
 
-/**
- * Chuẩn hóa $_FILES của input multiple thành danh sách file.
- */
 function normalize_uploaded_files(array $files): array
 {
     $result = [];
@@ -445,8 +397,6 @@ function normalize_uploaded_files(array $files): array
     return $result;
 }
 
-/* ----------------------------- Đơn hàng ----------------------------- */
-
 function find_order(int $id, ?int $userId = null): ?array
 {
     $sql = 'SELECT o.*, i.invoice_no, u.email AS user_email
@@ -462,10 +412,6 @@ function find_order(int $id, ?int $userId = null): ?array
     return db_row($sql, $params);
 }
 
-/**
- * Kiểm tra người dùng hiện tại có được xem đơn hàng không:
- * quản trị viên, chủ đơn hàng, hoặc khách vừa đặt đơn trong phiên hiện tại.
- */
 function can_view_order(array $order): bool
 {
     if (is_admin_area_user()) {
@@ -478,14 +424,19 @@ function can_view_order(array $order): bool
     return in_array((int) $order['id'], $recent, true);
 }
 
+function can_cancel_order(array $order): bool
+{
+    if (is_admin_area_user()) {
+        return true;
+    }
+    return !empty($order['user_id']) && (int) $order['user_id'] === user_id();
+}
+
 function order_items(int $orderId): array
 {
     return db_rows('SELECT oi.*, p.image, p.slug FROM order_items oi LEFT JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ? ORDER BY oi.id', [$orderId]);
 }
 
-/**
- * Hoàn lại tồn kho khi đơn hàng bị hủy.
- */
 function restore_order_stock(int $orderId): void
 {
     foreach (db_rows('SELECT product_id, qty FROM order_items WHERE order_id = ?', [$orderId]) as $item) {
